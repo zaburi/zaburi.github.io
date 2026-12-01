@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060607">
+  <meta name="description" content="Explore product design and interface work by Zaburi Frolian.">
+  <title>Work — Zaburi Frolian</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
+  <link rel="stylesheet" href="styles.css?v=library">
+  <link rel="stylesheet" href="home-presentation.css">
+  <link rel="stylesheet" href="work-cards.css?v=mockups">
+  <link rel="stylesheet" href="secondary-pages.css">
+  <link rel="stylesheet" href="device-mockups.css?v=mockups">
+  <link rel="stylesheet" href="stack.css?v=library">
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="site.js?v=library" defer></script>
+  <script src="stack.js?v=library" defer></script>
+</head>
+<body class="secondary-page secondary-work-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead frame">
+    <a class="brand" href="index.html#home"><span data-flip>zaburi.</span></a>
+    <a class="masthead-status" href="index.html#contact"><span aria-hidden="true"></span>Available for projects</a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu</button>
+    <nav class="masthead-nav" id="site-navigation" aria-label="Main navigation" data-lenis-prevent>
+      <a href="work.html" aria-current="page"><span data-flip>Work</span></a>
+      <a href="playground.html"><span data-flip>Playground</span></a>
+      <a href="stack.html" data-stack-open><span data-flip>Stack</span></a>
+      <a href="gameroom.html"><span data-flip>Gameroom</span></a>
+      <a href="articles.html"><span data-flip>Articles</span></a>
+      <a href="about.html"><span data-flip>About</span></a>
+      <a href="services.html"><span data-flip>Services</span></a>
+      <a href="index.html#contact"><span data-flip>Contact</span></a>
+    </nav>
+    <a class="button masthead-contact" href="mailto:zaburifrolian@gmail.com"><span data-flip>Get in touch</span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="secondary-hero secondary-hero-work" aria-labelledby="page-title">
+      <div class="secondary-hero-grid frame" aria-hidden="true"></div>
+      <div class="secondary-hero-content frame">
+        <h1 id="page-title">
+          <span class="secondary-title-first">work <span class="secondary-arrow"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="m7.5 7.5 17 17m-17 0h17v-17" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></span></span>
+          <span class="secondary-title-second">that shipped</span>
+        </h1>
+        <p class="secondary-hero-subtitle">Product design for the way people pay, travel and manage property.</p>
+      </div>
+      <div class="secondary-chat" data-guide>
+        <button type="button" class="portrait-guide-toggle secondary-chat-trigger" aria-expanded="false" aria-controls="secondary-chat-panel" aria-label="Ask Zaburi a question"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 1v62M1 32h62M10 10l44 44m0-44L10 54" fill="none" stroke="currentColor" stroke-width="2.35"/>
+          <path d="M32 15c.9 10.5 6.6 16.1 17 17-10.4.9-16.1 6.5-17 17-.9-10.5-6.6-16.1-17-17 10.4-.9 16.1-6.5 17-17Z" fill="currentColor"/>
+        </svg></button>
+        <section class="portrait-guide-panel secondary-chat-panel" id="secondary-chat-panel" aria-labelledby="secondary-chat-title" hidden>
+          <div class="guide-heading">
+            <h2 id="secondary-chat-title">Ask about my work</h2>
+            <button type="button" class="guide-close" aria-label="Close project guide">×</button>
+          </div>
+          <p class="guide-result" aria-live="polite" hidden></p>
+          <form class="guide-form">
+            <label class="visually-hidden" for="secondary-guide-input">Find a project or contact information</label>
+            <input id="secondary-guide-input" placeholder="Try “mobile payments”" maxlength="160" required autocomplete="off">
+            <button type="submit">Find</button>
+          </form>
+        </section>
+      </div>
+    </section>
+    <section class="secondary-projects frame" id="works" aria-labelledby="work-title">
+      <div class="section-head work-head">
+        <h2 id="work-title">Explore<br>all projects</h2>
+        <div class="work-filters" role="group" aria-label="Filter work" data-work-filters>
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true"><span data-flip>All</span></button>
+          <button class="filter-button" type="button" data-filter="platform" aria-pressed="false"><span data-flip>Platform</span></button>
+          <button class="filter-button" type="button" data-filter="mobile" aria-pressed="false"><span data-flip>Mobile</span></button>
+          <button class="filter-button" type="button" data-filter="concept" aria-pressed="false"><span data-flip>Concept</span></button>
+        </div>
+      </div>
+      <div class="work-grid">
+        <article class="work-item" data-work-category="platform">
+          <a class="work-card" href="rafikii.html" aria-labelledby="rafikii-card-title">
+            <div class="work-cover work-cover-rafikii">
+              <div class="work-design work-design-tablet device-mockup device-mockup-tablet">
+                <img src="assets/screens/pms-property.webp" alt="" width="1440" height="1103" loading="lazy" decoding="async">
+              </div>
+              <span class="work-category">Platform</span>
+            </div>
+            <div class="work-caption">
+              <h3 id="rafikii-card-title" data-flip>Rafikii</h3>
+              <span class="work-description">Property management and local payments</span>
+            </div>
+          </a>
+        </article>
+        <article class="work-item" data-work-category="mobile">
+          <a class="work-card" href="otapp.html" aria-labelledby="otapp-card-title">
+            <div class="work-cover work-cover-otapp">
+              <div class="work-design work-design-phone device-mockup device-mockup-phone">
+                <img src="assets/screens/otapp-ticket.webp" alt="" width="428" height="926" loading="lazy" decoding="async">
+              </div>
+              <span class="work-category">Mobile</span>
+            </div>
+            <div class="work-caption">
+              <h3 id="otapp-card-title" data-flip>Otapp</h3>
+              <span class="work-description">Events, travel and ticketing in one place</span>
+            </div>
+          </a>
+        </article>
+        <article class="work-item" data-work-category="mobile">
+          <a class="work-card" href="assets/tigo.webp" data-preview="Tigo Tanzania" aria-labelledby="tigo-card-title">
+            <div class="work-cover work-cover-tigo">
+              <div class="work-design work-design-tigo">
+                <img src="assets/tigo.webp" alt="" width="1200" height="1097" loading="lazy" decoding="async">
+              </div>
+              <span class="work-category">Mobile</span>
+            </div>
+            <div class="work-caption">
+              <h3 id="tigo-card-title" data-flip>Tigo Tanzania</h3>
+              <span class="work-description">A mobile self-service experience</span>
+            </div>
+          </a>
+        </article>
+        <article class="work-item" data-work-category="platform">
+          <a class="work-card" href="rafikii.html#screens" aria-labelledby="gateway-card-title">
+            <div class="work-cover work-cover-gateway">
+              <div class="work-design work-design-tablet device-mockup device-mockup-tablet">
+                <img src="assets/screens/gateway-portal.webp" alt="" width="1440" height="1113" loading="lazy" decoding="async">
+              </div>
+              <span class="work-category">Platform</span>
+            </div>
+            <div class="work-caption">
+              <h3 id="gateway-card-title" data-flip>Rafikii Gateway</h3>
+              <span class="work-description">Tools for merchants to manage payments</span>
+            </div>
+          </a>
+        </article>
+        <article class="work-item" data-work-category="concept">
+          <a class="work-card" href="assets/spotius.webp" data-preview="SpotiUs" aria-labelledby="spotius-card-title">
+            <div class="work-cover work-cover-spotius">
+              <div class="work-design work-design-raw">
+                <img src="assets/spotius.webp" alt="" width="1200" height="1097" loading="lazy" decoding="async">
+              </div>
+              <span class="work-category">Concept</span>
+            </div>
+            <div class="work-caption">
+              <h3 id="spotius-card-title" data-flip>SpotiUs</h3>
+              <span class="work-description">A Spotify feature concept</span>
+            </div>
+          </a>
+        </article>
+        <article class="work-item" data-work-category="concept">
+          <a class="work-card" href="assets/bongo.webp" data-preview="Bongo App" aria-labelledby="bongo-card-title">
+            <div class="work-cover work-cover-bongo">
+              <div class="work-design work-design-raw">
+                <img src="assets/bongo.webp" alt="" width="1200" height="1097" loading="lazy" decoding="async">
+              </div>
+              <span class="work-category">Concept</span>
+            </div>
+            <div class="work-caption">
+              <h3 id="bongo-card-title" data-flip>Bongo App</h3>
+              <span class="work-description">An entertainment discovery concept</span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="secondary-teams frame" aria-label="Clients and collaborators">
+      <span>Rafikii</span><span>Otapp</span><span>Dot Inc</span><span>Diversity Cyber Council</span>
+    </section>
+    <section class="secondary-marquee" data-interlude aria-hidden="true">
+      <div class="secondary-marquee-track"><span>design for real life.</span><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 1v62M1 32h62M10 10l44 44m0-44L10 54" fill="none" stroke="currentColor" stroke-width="2.35"/>
+          <path d="M32 15c.9 10.5 6.6 16.1 17 17-10.4.9-16.1 6.5-17 17-.9-10.5-6.6-16.1-17-17 10.4-.9 16.1-6.5 17-17Z" fill="currentColor"/>
+        </svg><span>design for real life.</span><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 1v62M1 32h62M10 10l44 44m0-44L10 54" fill="none" stroke="currentColor" stroke-width="2.35"/>
+          <path d="M32 15c.9 10.5 6.6 16.1 17 17-10.4.9-16.1 6.5-17 17-.9-10.5-6.6-16.1-17-17 10.4-.9 16.1-6.5 17-17Z" fill="currentColor"/>
+        </svg><span>design for real life.</span></div>
+      <div class="secondary-marquee-track"><span>from idea to product.</span><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 1v62M1 32h62M10 10l44 44m0-44L10 54" fill="none" stroke="currentColor" stroke-width="2.35"/>
+          <path d="M32 15c.9 10.5 6.6 16.1 17 17-10.4.9-16.1 6.5-17 17-.9-10.5-6.6-16.1-17-17 10.4-.9 16.1-6.5 17-17Z" fill="currentColor"/>
+        </svg><span>from idea to product.</span><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 1v62M1 32h62M10 10l44 44m0-44L10 54" fill="none" stroke="currentColor" stroke-width="2.35"/>
+          <path d="M32 15c.9 10.5 6.6 16.1 17 17-10.4.9-16.1 6.5-17 17-.9-10.5-6.6-16.1-17-17 10.4-.9 16.1-6.5 17-17Z" fill="currentColor"/>
+        </svg><span>from idea to product.</span></div>
+    </section>
+  </main>
+  <footer class="secondary-footer contact case-light" id="contact">
+    <div class="secondary-footer-cta">
+      <h2>Let’s build something</h2>
+      <p>Tell me what you’re working on and where you need a hand.</p>
+      <a class="button button-dark" href="mailto:zaburifrolian@gmail.com"><span data-flip>Get in touch</span></a>
+      <a class="secondary-footer-link" href="https://www.linkedin.com/in/zaburi-frolian/"><span data-flip>LinkedIn</span></a>
+    </div>
+    <p class="secondary-footer-mark" aria-hidden="true">zaburi.</p>
+  </footer>
+  <dialog class="preview-dialog" aria-labelledby="preview-title">
+    <div class="preview-bar">
+      <h2 id="preview-title"></h2>
+      <form method="dialog"><button class="button button-outline" type="submit" autofocus>Close</button></form>
+    </div>
+    <img class="preview-image" alt="">
+  </dialog>
+</body>
+</html>

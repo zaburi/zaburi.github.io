@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="ZaburiXD’s game library, with official trailers and an interactive console-inspired room.">
+  <title>Gameroom — Zaburi Frolian</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="gameroom.css">
+  <script src="gameroom.js" defer></script>
+</head>
+<body class="gameroom" data-game="god" data-effects="on">
+  <svg class="room-icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="room-controller" viewBox="0 0 24 24"><path d="M7 7h10a4 4 0 0 1 3.9 3l1 4.5a2.5 2.5 0 0 1-4 2.5L15 14H9l-2.9 3a2.5 2.5 0 0 1-4-2.5l1-4.5A4 4 0 0 1 7 7ZM7 9.5v4m-2-2h4m6.5-.75h.01m2.5 1.5h.01"/></symbol>
+    <symbol id="room-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="room-muted" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zm5 4 5 6m0-6-5 6"/></symbol>
+    <symbol id="room-spark" viewBox="0 0 24 24"><path d="M12 2c0 6.2 3.8 10 10 10-6.2 0-10 3.8-10 10 0-6.2-3.8-10-10-10 6.2 0 10-3.8 10-10Z"/></symbol>
+    <symbol id="room-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="room-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="room-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <a class="skip-link" href="#games">Skip to games</a>
+  <div class="room-aura" aria-hidden="true"></div>
+  <div class="room-shell">
+    <header class="room-header">
+      <div class="room-brand">
+        <span class="room-brand-mark"><svg aria-hidden="true"><use href="#room-controller"/></svg></span>
+        <h1>Gameroom</h1>
+      </div>
+      <div class="room-controls" role="group" aria-label="Gameroom controls">
+        <button class="room-control" type="button" data-sound aria-label="Gameroom sound" aria-pressed="false"><svg aria-hidden="true"><use href="#room-muted"/></svg><span class="room-control-name" aria-hidden="true">Sound</span><span class="room-control-state" aria-hidden="true">Off</span></button>
+        <button class="room-control" type="button" data-effects-toggle aria-label="Visual effects" aria-pressed="true"><svg aria-hidden="true"><use href="#room-spark"/></svg><span class="room-control-name" aria-hidden="true">Effects</span><span class="room-control-state" aria-hidden="true">On</span></button>
+      </div>
+      <div class="room-user">
+        <a class="room-profile" href="https://profile.playstation.com/ZaburiXD" target="_blank" rel="noopener noreferrer" aria-label="Open the ZaburiXD PlayStation profile in a new tab">
+          <img src="assets/neon-aubergine-bust.webp" alt="" width="38" height="38">
+          <span><strong>ZaburiXD</strong><small>PlayStation profile</small></span>
+          <svg aria-hidden="true"><use href="#room-arrow"/></svg>
+        </a>
+        <a class="room-exit" href="index.html" data-room-exit aria-label="Close Gameroom"><svg aria-hidden="true"><use href="#room-x"/></svg><span aria-hidden="true">Exit</span></a>
+      </div>
+    </header>
+
+    <main class="room-content" id="games" tabindex="-1">
+      <section class="room-library" aria-labelledby="room-library-title">
+        <div class="room-library-head"><h2 id="room-library-title">Game library</h2><span class="room-mono" aria-label="Five games">05</span></div>
+        <ul class="room-games">
+          <li><button class="room-game" type="button" data-title-key="god" aria-pressed="true"><img src="assets/gameroom/god-tile.jpg" alt="" width="192" height="108"><span><strong>God of War III</strong><small>Action adventure</small></span></button></li>
+          <li><button class="room-game" type="button" data-title-key="last" aria-pressed="false"><img src="assets/gameroom/last-tile.jpg" alt="" width="192" height="108"><span><strong>The Last of Us Part II</strong><small>Action adventure</small></span></button></li>
+          <li><button class="room-game" type="button" data-title-key="uncharted" aria-pressed="false"><img src="assets/gameroom/uncharted-tile.jpg" alt="" width="192" height="108"><span><strong>Uncharted 4</strong><small>Action adventure</small></span></button></li>
+          <li><button class="room-game" type="button" data-title-key="gta" aria-pressed="false"><img src="assets/gameroom/gta-tile.jpg" alt="" width="192" height="108"><span><strong>Grand Theft Auto VI</strong><small>Open world</small></span></button></li>
+          <li><button class="room-game" type="button" data-title-key="fortnite" aria-pressed="false"><img src="assets/gameroom/fortnite-tile.jpg" alt="" width="192" height="108"><span><strong>Fortnite</strong><small>Battle royale</small></span></button></li>
+        </ul>
+      </section>
+
+      <section class="room-stage" aria-labelledby="room-game-title">
+        <div class="room-media" aria-hidden="true">
+          <img class="room-scene is-current" src="assets/gameroom/god.webp" alt="" width="1600" height="598" fetchpriority="high">
+        </div>
+        <div class="room-stage-shade" aria-hidden="true"></div>
+        <div class="room-particles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="room-stage-label room-mono"><span class="room-trailer-dot" aria-hidden="true"></span><span data-trailer-kind>Announce trailer</span></div>
+        <div class="room-game-info">
+          <p class="room-mono room-studio" data-studio>Santa Monica Studio</p>
+          <h2 id="room-game-title">God of War III</h2>
+          <p class="room-game-description" data-game-description>Kratos takes his war to Olympus. See the PlayStation remaster in action.</p>
+          <div class="room-trailer-actions">
+            <a class="room-play" href="https://www.youtube.com/watch?v=WiVk9EKdjq4" data-trailer-play><svg aria-hidden="true"><use href="#room-play"/></svg><span>Play trailer</span></a>
+            <a class="room-watch" href="https://www.youtube.com/watch?v=WiVk9EKdjq4" target="_blank" rel="noopener noreferrer" data-youtube>Watch on YouTube<svg aria-hidden="true"><use href="#room-arrow"/></svg></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="room-footer room-mono">
+      <p class="room-game-position"><span data-position>01</span><span aria-hidden="true">/</span><span>05</span><span class="visually-hidden">games</span></p>
+      <p class="room-key-hints"><span><kbd>↑</kbd><kbd>↓</kbd> Select game</span><span><kbd>Esc</kbd> Close</span></p>
+      <span class="room-status-dot" aria-hidden="true"></span>
+    </footer>
+  </div>
+  <p class="visually-hidden" role="status" aria-live="polite" data-room-status></p>
+
+  <dialog class="room-trailer-dialog" aria-labelledby="room-trailer-title">
+    <div class="room-dialog-header">
+      <h2 id="room-trailer-title">Trailer</h2>
+      <button class="room-exit" type="button" data-trailer-close aria-label="Close trailer"><svg aria-hidden="true"><use href="#room-x"/></svg><span aria-hidden="true">Close</span></button>
+    </div>
+    <div class="room-video" data-video></div>
+    <a class="room-watch" href="https://www.youtube.com/watch?v=WiVk9EKdjq4" target="_blank" rel="noopener noreferrer" data-dialog-youtube>Watch on YouTube<svg aria-hidden="true"><use href="#room-arrow"/></svg></a>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,57 @@
+.device-mockup {
+  position: relative;
+  aspect-ratio: var(--device-ratio);
+  isolation: isolate;
+  filter: drop-shadow(0 .7rem 1.1rem #0303056b);
+}
+
+.device-mockup-phone {
+  --device-frame: url("assets/mockup-iphone.png");
+  --device-ratio: calc(1827 / 3643);
+  --screen-inset-block: 3.55%;
+  --screen-inset-inline: 7.1%;
+  --screen-corners: 13% / 6%;
+}
+
+.device-mockup-tablet, .device-mockup-tablet-portrait {
+  --device-frame: url("assets/mockup-tablet.png");
+  --device-ratio: 1.375;
+  --screen-inset-block: 7.18%;
+  --screen-inset-inline: 5.24%;
+  --screen-corners: 1.35% / 2%;
+}
+
+.device-mockup-tablet-portrait {
+  --device-ratio: calc(3840 / 5280);
+  --screen-inset-block: 5.24%;
+  --screen-inset-inline: 7.18%;
+  --screen-corners: 2% / 1.35%;
+  --screen-position: left top;
+}
+
+.device-mockup > img {
+  position: absolute;
+  inset: var(--screen-inset-block) var(--screen-inset-inline);
+  width: calc(100% - 2 * var(--screen-inset-inline));
+  height: calc(100% - 2 * var(--screen-inset-block));
+  border-radius: var(--screen-corners);
+  object-fit: cover;
+  object-position: var(--screen-position, center top);
+}
+
+.device-mockup > .device-screen-bottom { --screen-position: center bottom; }
+
+.device-mockup::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--device-frame) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.device-mockup-tablet-portrait::after {
+  inset: 50% auto auto 50%;
+  width: 137.5%;
+  height: calc(100% * var(--device-ratio));
+  transform: translate(-50%, -50%) rotate(90deg);
+}

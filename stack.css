@@ -1,0 +1,142 @@
+html.stack-overlay-open { overflow: hidden; scrollbar-gutter: stable; }
+
+.stack-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, clamp(27rem, 35vw, 36rem));
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(1.5rem, 4.5vw, 3.5rem) clamp(1.1rem, 4vw, 3.1rem) max(2.5rem, env(safe-area-inset-bottom));
+  border: 0;
+  border-inline-start: 1px solid #28272a;
+  background: #111113;
+  color: var(--ink, #fdfbf7);
+  box-shadow: -1.1rem 0 4rem #0004;
+  overscroll-behavior: contain;
+  transform-origin: right center;
+  scrollbar-color: #48464a #111113;
+}
+
+.stack-drawer[open] { animation: stack-reveal 400ms cubic-bezier(.2,.8,.25,1) both; }
+.stack-drawer[open].is-closing { animation: stack-dismiss 270ms cubic-bezier(.5,0,.9,.5) both; }
+.stack-drawer::backdrop { background: #020203ba; animation: stack-shade-in 380ms ease both; }
+.stack-drawer.is-closing::backdrop { animation: stack-shade-out 270ms ease both; }
+
+@keyframes stack-reveal { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes stack-dismiss { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes stack-shade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes stack-shade-out { from { opacity: 1; } to { opacity: 0; } }
+
+.stack-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid #2b2a2d;
+}
+
+.stack-drawer-head h2 {
+  font: 500 clamp(2rem, 4vw, 2.8rem)/1 var(--display, system-ui, sans-serif);
+  letter-spacing: -.06em;
+}
+
+.stack-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.7rem;
+  height: 2.7rem;
+  padding: 0;
+  border: 1px solid #35343a;
+  border-radius: 50%;
+  background: transparent;
+  color: #fdfbf7;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.stack-close:is(:hover, :focus-visible) {
+  background: #fdfbf7;
+  border-color: #fdfbf7;
+  color: #101011;
+}
+
+.stack-group { margin-top: 1.48rem; }
+.stack-group + .stack-group { margin-top: 2.15rem; }
+
+.stack-group h3 {
+  margin: 0 0 .98rem;
+  color: #aaa8af;
+  font: 500 .69rem/1.4 var(--mono, monospace);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+
+.stack-tools {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 1.15rem .65rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.stack-tool {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .65rem;
+  min-width: 0;
+  padding: .13rem 0;
+  color: #d2cfd6;
+  text-align: center;
+  transition: color 180ms ease;
+}
+
+.stack-tool-icon {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(100%, 4.25rem);
+  aspect-ratio: 1;
+  background: #333237;
+  clip-path: polygon(.58rem 0, calc(100% - .7rem) 0, 100% .7rem, 100% calc(100% - .6rem), calc(100% - .6rem) 100%, .64rem 100%, 0 calc(100% - .64rem), 0 .58rem);
+  transition: background-color 230ms ease, transform 300ms var(--ease, ease);
+}
+
+.stack-tool-icon::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  clip-path: inherit;
+  background: linear-gradient(150deg,#1c1b1e 0%,#151517 65%);
+}
+
+.stack-tool-icon img {
+  width: 49%;
+  height: 49%;
+  object-fit: contain;
+}
+
+.stack-tool-name { font-size: clamp(.72rem, 1.45vw, .89rem); line-height: 1.2; }
+.stack-tool:is(:hover, :focus-visible) { color: #fdfbf7; }
+.stack-tool:is(:hover, :focus-visible) .stack-tool-icon { transform: translateY(-3px); background: #78737b; }
+
+@media (max-width: 480px) {
+  .stack-drawer { padding-top: max(1.25rem, env(safe-area-inset-top)); }
+  .stack-group + .stack-group { margin-top: 1.8rem; }
+  .stack-tools { gap: .95rem .45rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-drawer[open], .stack-drawer[open].is-closing,
+  .stack-drawer::backdrop, .stack-drawer.is-closing::backdrop { animation: none; }
+  .stack-close, .stack-tool, .stack-tool-icon { transition: none; }
+  .stack-tool:is(:hover, :focus-visible) .stack-tool-icon { transform: none; }
+}
